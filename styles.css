@@ -19,7 +19,7 @@ body {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 430px 1fr;
   min-height: 100vh;
 }
 
@@ -51,6 +51,14 @@ body {
   background: rgba(15, 23, 42, 0.85);
 }
 
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
 .eyebrow {
   margin: 0 0 8px;
   color: #93c5fd;
@@ -72,7 +80,7 @@ h1 {
 
 h2 {
   font-size: 16px;
-  margin-bottom: 12px;
+  margin: 0;
 }
 
 .muted {
@@ -80,9 +88,99 @@ h2 {
 }
 
 .warning {
-  margin: 0;
+  margin: 0 0 12px;
   color: #fbbf24;
   font-size: 13px;
+}
+
+.status-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.status-message.info {
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.status-message.success {
+  color: #bbf7d0;
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(34, 197, 94, 0.28);
+}
+
+.status-message.warning {
+  color: #fde68a;
+  background: rgba(202, 138, 4, 0.14);
+  border-color: rgba(234, 179, 8, 0.26);
+}
+
+.status-message.error {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.26);
+}
+
+.mini-label {
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.helper {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chip-section + .chip-section {
+  margin-top: 12px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.18);
+  color: #bfdbfe;
+  font-size: 13px;
+}
+
+.button-chip {
+  padding: 8px 10px;
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.18);
+  border: none;
+  cursor: pointer;
+}
+
+button.button-chip:hover {
+  filter: brightness(1.08);
+}
+
+.muted-chip {
+  background: rgba(71, 85, 105, 0.55);
+  color: #cbd5e1;
 }
 
 .field-row {
@@ -122,6 +220,7 @@ button {
   border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
 }
 
 button.secondary {
@@ -130,6 +229,20 @@ button.secondary {
 
 button:hover {
   filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: none;
+}
+
+button.active-toggle {
+  background: linear-gradient(135deg, #059669, #10b981);
 }
 
 .label {
@@ -157,9 +270,15 @@ button:hover {
   background: rgba(30, 41, 59, 0.72);
 }
 
+.result-item {
+  color: #e2e8f0;
+  text-align: left;
+}
+
 .result-item span,
 .selected-card span,
-.result-empty {
+.result-empty,
+.result-meta {
   color: #94a3b8;
   font-size: 13px;
 }
@@ -175,27 +294,14 @@ button:hover {
   margin-top: 10px;
 }
 
-.tag {
-  padding: 8px 10px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.18);
-  color: #bfdbfe;
-  font-size: 13px;
-}
-
-.muted-tag {
-  background: rgba(71, 85, 105, 0.5);
-  color: #cbd5e1;
-}
-
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  margin-top: 10px;
 }
 
 .stats-grid.compact {
-  margin-top: 10px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -213,6 +319,25 @@ button:hover {
   font-size: 12px;
 }
 
+.nav-current {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #e2e8f0;
+}
+
+.nav-current small {
+  color: #94a3b8;
+}
+
+.nav-actions {
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
 .steps-list {
   margin: 0;
   padding-left: 20px;
@@ -220,7 +345,14 @@ button:hover {
 
 .steps-list li {
   margin-bottom: 12px;
+  padding: 10px 10px 10px 4px;
+  border-radius: 12px;
   color: #cbd5e1;
+  cursor: pointer;
+}
+
+.steps-list li.active {
+  background: rgba(37, 99, 235, 0.15);
 }
 
 .steps-list li span {
@@ -230,7 +362,7 @@ button:hover {
   font-size: 13px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .app-shell {
     grid-template-columns: 1fr;
   }
@@ -241,5 +373,12 @@ button:hover {
 
   #map {
     height: 60vh;
+  }
+}
+
+@media (max-width: 620px) {
+  .action-grid,
+  .stats-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

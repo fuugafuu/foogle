@@ -621,6 +621,8 @@ function resetRouteOutput() {
   state.route = null;
   state.navigationStarted = false;
   state.navigationIndex = 0;
+  elements.engineWarning.textContent =
+    `ルートエンジン: ${state.appInfo.engine} / バージョン ${state.appInfo.version}`;
 
   elements.routeSummaryLabel.textContent = "未生成";
   elements.distanceValue.textContent = "-";
@@ -716,11 +718,11 @@ function renderNavigation() {
   const hasRoute = steps.length > 0;
 
   elements.startNavButton.disabled = !hasRoute;
-  elements.prevStepButton.disabled = !hasRoute;
-  elements.nextStepButton.disabled = !hasRoute;
   elements.startNavButton.textContent = state.navigationStarted ? "案内停止" : "案内開始";
 
   if (!hasRoute) {
+    elements.prevStepButton.disabled = true;
+    elements.nextStepButton.disabled = true;
     elements.navigationProgress.textContent = "0 / 0";
     elements.navCurrent.textContent = "ルート作成後に案内を開始できます。";
     return;
@@ -733,6 +735,8 @@ function renderNavigation() {
     .reduce((sum, step) => sum + Number(step.distance_km || 0), 0)
     .toFixed(2);
 
+  elements.prevStepButton.disabled = currentIndex <= 0;
+  elements.nextStepButton.disabled = currentIndex >= steps.length - 1;
   elements.navigationProgress.textContent = `${currentIndex + 1} / ${steps.length}`;
   elements.navCurrent.innerHTML = `
     <strong>${state.navigationStarted ? "現在の案内" : "先頭ステップ"}</strong>
